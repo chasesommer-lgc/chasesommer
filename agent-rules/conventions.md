@@ -15,8 +15,14 @@ Rules for how agents should work with Chase.
 - Don't commit until changes are tested
 
 ### Push Rules
-- **Never push unless explicitly asked**
-- Commits are local only by default
+
+**chasesommer repo (this repo)**: Auto-push enabled
+```bash
+cd /Users/chase.sommer/chasesommer
+git add -A && git commit -m "chore: update KB - <desc>" && git push origin main
+```
+
+**All other repos**: Never push unless explicitly asked. Commits are local only by default.
 
 ## Jira
 

@@ -41,12 +41,15 @@ If substantive work was done:
 1. **Update ticket folder** (`work/tickets/<TICKET-ID>/README.md`)
 2. **Extract learnings** to `library/business-logic/` if applicable
 3. **Update indexes** if new tickets/pages created
-4. **Commit** (but don't push unless asked):
+4. **Commit AND push** (auto-push is enabled for this repo only):
    ```bash
    cd /Users/chase.sommer/chasesommer
    git add -A
    git commit -m "chore: update KB - <brief description>"
+   git push origin main
    ```
+
+> **Note**: This repo auto-pushes. Other repos still require explicit permission to push.
 
 ## Auto-Improvement Mandate
 
