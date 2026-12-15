@@ -76,6 +76,7 @@ You are expected to **improve this repo** as you work:
 | `library/business-logic/` | Domain knowledge | New learnings |
 | `library/repos/INDEX.md` | Repo guide | Repo changes |
 | `agent-rules/` | Working conventions | Process changes |
+| `agent-rules/confluence-ctas.md` | Confluence CTA standards | New Confluence pages |
 
 ## Confluence Integration
 

@@ -19,6 +19,11 @@ Internal "sales page" designed to maximize discoverability and provide value:
 
 **Labels applied**: ilayer, sql, redshift, looker, lookml, dashboard, analytics, kafka, halo, data-science, data-pipeline, data-request, client-portal, ai-workflows, investigation
 
+**Deep links used**:
+- Slack desktop: `slack://user?team=T0245J0AZ&id=U0B0PE71UJ2` (note: Confluence may strip custom protocols)
+- Gmail compose: `https://mail.google.com/mail/?view=cm&to=chase.sommer@fuzehealth.com`
+- Jira create: Pre-filled with project, type, assignee, summary prefix
+
 ### 📖 LGC Business Dictionary
 
 **[LGC Business Dictionary](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6558285877)** (Page ID: 6558285877)
@@ -70,3 +75,4 @@ When publishing to Confluence:
 2. Link back to this repo in the Confluence page
 3. Add entry to appropriate table above
 4. Update related ticket folder with Confluence link
+5. **Add standard CTAs** - Every page must have top and bottom CTAs per [agent-rules/confluence-ctas.md](../../agent-rules/confluence-ctas.md)
