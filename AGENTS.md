@@ -63,6 +63,8 @@ You are expected to **improve this repo** as you work:
 | Repeated pattern | Document it |
 | Duplicate content | Consolidate |
 | Unclear docs | Improve clarity |
+| **Unknown term or acronym** | **Add to [LGC Business Dictionary](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6558285877)** |
+| **Definition differs from code** | **Update dictionary entry** |
 
 **Ask yourself**: "What would have helped me at the start of this session?"
 
@@ -77,6 +79,7 @@ You are expected to **improve this repo** as you work:
 | `library/repos/INDEX.md` | Repo guide | Repo changes |
 | `agent-rules/` | Working conventions | Process changes |
 | `agent-rules/confluence-ctas.md` | Confluence CTA standards | New Confluence pages |
+| `agent-rules/dictionary-maintenance.md` | LGC Business Dictionary upkeep | New terms discovered |
 
 ## Confluence Integration
 
