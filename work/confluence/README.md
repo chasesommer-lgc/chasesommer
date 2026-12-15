@@ -19,6 +19,24 @@ Internal "sales page" designed to maximize discoverability and provide value:
 
 **Labels applied**: ilayer, sql, redshift, looker, lookml, dashboard, analytics, kafka, halo, data-science, data-pipeline, data-request, client-portal, ai-workflows, investigation
 
+### 📖 LGC Business Dictionary
+
+**[LGC Business Dictionary](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6558285877)** (Page ID: 6558285877)
+
+Company-wide terminology reference covering all domains:
+- **Business & Operations**: B2B, D2C, Program, LOB, Client, Member, Patient, Geo
+- **Orders & Fulfillment**: Order, Kit, Dispatch, Manifest, Autobot, Scurri
+- **Testing & Results**: Registration, Activation, OptIn, Diagnostic Result, Biomarker, Panel, PSC, DRF
+- **Systems & Technology**: Core, Halo, iLayer, DAL, Kafka, Redshift, Looker, Braze, Salesforce, POM, IDP
+- **Data & Analytics**: Event, Party, Grain, CTE, Type Table, is_active
+- **Status Codes**: Order statuses, Event subtypes
+
+**CTAs**: 
+- "Suggest an edit" button creates pre-filled Jira ticket
+- Slack DM link for quick questions
+
+**Labels applied**: glossary, dictionary, terminology, definitions, acronyms, b2b, ilayer, data-science, onboarding, reference
+
 ## Page Index
 
 ### Investigations
