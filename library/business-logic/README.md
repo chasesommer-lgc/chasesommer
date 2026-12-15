@@ -25,8 +25,7 @@ This library documents:
 - [Geo Targeting](./programs/geo-targeting.md) - US vs EU program classification
 
 ### Customers
-- [Customer Identity](./customers/identity.md) - Participant vs Member vs Account
-- [Registration Flow](./customers/registration.md) - How customers onboard
+- *(No documents yet — customer identity and registration docs to be added)*
 
 ---
 
