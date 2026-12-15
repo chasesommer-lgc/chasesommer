@@ -2,6 +2,10 @@
 
 Personal repository for documenting work, learnings, and agent collaboration patterns at LetsGetChecked.
 
+> **🤖 Agents**: Read [AGENTS.md](AGENTS.md) first. This repo must be used and updated every session.
+
+> **🌐 Public**: All Confluence pages linked from this repo are public within LGC. This repo itself is the source of truth for Chase's work and preferences.
+
 ---
 
 ## 📁 Structure
