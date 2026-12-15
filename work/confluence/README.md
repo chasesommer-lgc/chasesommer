@@ -6,6 +6,19 @@ Links to published documentation.
 
 [Chase Sommer's Space](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32)
 
+### 🏠 Personal Page (Sales Funnel)
+
+**[Chase Sommer - Overview](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/5906334154)** (Page ID: 5906334154)
+
+Internal "sales page" designed to maximize discoverability and provide value:
+- **CTAs**: Slack DM, Jira ticket creation (auto-assigned), email
+- **Services**: iLayer queries, Looker dashboards, data investigations
+- **Tools**: GitHub repos with clone commands, SQL style guide, AI agent skills
+- **Live data**: Jira macro showing current tickets
+- **SEO**: 15+ labels, keyword-stuffed sections for internal search
+
+**Labels applied**: ilayer, sql, redshift, looker, lookml, dashboard, analytics, kafka, halo, data-science, data-pipeline, data-request, client-portal, ai-workflows, investigation
+
 ## Page Index
 
 ### Investigations
