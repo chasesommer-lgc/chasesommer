@@ -51,6 +51,11 @@ Quick reference:
 | ds-util-looker-external | Client Portal dashboards |
 | database-deployment | iLayer DDL definitions |
 
+### Data Pipeline Workspace
+[Setup Guide](library/data-pipeline-workspace/README.md) — How to replicate Chase's Kiro setup for data work.
+
+Includes guides for: MCP servers, multi-root workspaces, skills, steering, hooks, knowledge bases, and VS Code fallback setup. Plus copy-paste prompts to build everything.
+
 ### Business Logic
 [Business Logic Index](library/business-logic/INDEX.md) — Domain knowledge captured from investigations.
 
