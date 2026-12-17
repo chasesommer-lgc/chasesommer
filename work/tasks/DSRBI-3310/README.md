@@ -28,7 +28,7 @@ Investigate whether the `diagnostic_results_biomarker` Looker view can replace `
 
 ## Related SQL Files
 
-- `/Users/chase.sommer/ds-ilayer-queries/dbeaver/DSRBI-3310_table_replacement_investigation.sql` — Investigation queries comparing DAL vs iLayer sources
+- `DSRBI-3310_table_replacement_investigation.sql` — Investigation queries comparing DAL vs iLayer sources
 
 ## Confluence Pages
 

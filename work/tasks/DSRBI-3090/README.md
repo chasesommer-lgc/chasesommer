@@ -28,7 +28,7 @@ Investigate why certain biomarkers have duplicated entries in diagnostic results
 
 ## Related SQL Files
 
-- `/Users/chase.sommer/ds-ilayer-queries/dbeaver/DSRBI-3090_diagnostic_results_qa.sql` — QA verification queries for finding all duplicates
+- `DSRBI-3090_diagnostic_results_qa.sql` — QA verification queries for finding all duplicates
 
 ## Confluence Pages
 

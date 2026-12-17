@@ -38,7 +38,7 @@ Pull a list of LGC codes from all 2026 Signify programs with corresponding Parti
 
 ## Related SQL Files
 
-- `/Users/chase.sommer/ds-ilayer-queries/dbeaver/DSRBI-3294_signify_lgc_codes_participants.sql` — Query extracting LGC codes and ParticipantIds
+- `DSRBI-3294_signify_lgc_codes_participants.sql` — Query extracting LGC codes and ParticipantIds
 
 ## Confluence Pages
 

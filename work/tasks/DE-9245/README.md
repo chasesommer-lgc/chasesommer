@@ -41,9 +41,10 @@ Prepare a query that returns required program configuration data points by joini
 
 ## Related SQL Files
 
-- `/Users/chase.sommer/ds-ilayer-queries/dbeaver/DE-9245_program_config_cross_source.sql` — Main cross-source program config query
-- `/Users/chase.sommer/ds-ilayer-queries/dbeaver/DE-9245_program_validation_list.sql` — Validation list for stakeholder review
-- `/Users/chase.sommer/ds-ilayer-queries/dbeaver/DE-9245_geo_field_audit_for_data_engineering.sql` — Geo field audit with corrected analysis
+- `DE-9245_program_config_cross_source.sql` — Main cross-source program config query
+- `DE-9245_program_validation_list.sql` — Validation list for stakeholder review
+- `DE-9245_geo_field_audit_for_data_engineering.sql` — Geo field audit with corrected analysis
+- `DE-9245_comprehensive_audit_for_data_engineering.md` — Full audit documentation
 
 ## Confluence Pages
 

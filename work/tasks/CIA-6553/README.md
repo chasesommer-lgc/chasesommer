@@ -36,8 +36,8 @@ Generate an exhaustive list of Inbound Tracking Numbers and Barcodes containing 
 
 ## Related SQL Files
 
-- `/Users/chase.sommer/ds-ilayer-queries/dbeaver/CIA-6553_usps_fraud_batch_items.sql` — Main query extracting tracking numbers with specific MID
-- `/Users/chase.sommer/ds-ilayer-queries/dbeaver/CIA-6553_diagnose_duplicates.sql` — Diagnostic query to find multiplication factors at each join
+- `CIA-6553_usps_fraud_batch_items.sql` — Main query extracting tracking numbers with specific MID
+- `CIA-6553_diagnose_duplicates.sql` — Diagnostic query to find multiplication factors at each join
 
 ## Confluence Pages
 

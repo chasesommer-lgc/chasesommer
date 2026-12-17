@@ -27,20 +27,20 @@ cd /Users/chase.sommer/chasesommer && git pull origin main
 
 Then check:
 - `library/business-logic/` - Relevant domain knowledge?
-- `work/tickets/` - Related past work?
+- `work/tasks/` - Related past work?
 - `library/repos/INDEX.md` - Which repos to use?
 
 ### During Work
 - Reference existing patterns from this repo
-- Document findings in ticket folders
+- Document findings in task folders
 - Extract reusable knowledge to library
 
 ### Session End
 If substantive work was done:
 
-1. **Update ticket folder** (`work/tickets/<TICKET-ID>/README.md`)
+1. **Update task folder** (`work/tasks/<TICKET-ID>/README.md`)
 2. **Extract learnings** to `library/business-logic/` if applicable
-3. **Update indexes** if new tickets/pages created
+3. **Update indexes** if new tasks/pages created
 4. **Commit AND push** (auto-push is enabled for this repo only):
    ```bash
    cd /Users/chase.sommer/chasesommer
@@ -72,9 +72,8 @@ You are expected to **improve this repo** as you work:
 
 | Path | Purpose | Update When |
 |------|---------|-------------|
-| `work/tasks/<ID>/` | **Per-task artifacts** (SQL, audit docs, findings) | Any task work |
-| `work/tickets/<ID>/` | Ticket summaries (links to tasks) | New tickets |
-| `work/tickets/INDEX.md` | Master ticket list | New tickets |
+| `work/tasks/<ID>/` | Per-task docs & artifacts (SQL, audits, findings) | Any task work |
+| `work/tasks/INDEX.md` | Master task list | New tasks |
 | `work/confluence/README.md` | Confluence links | New pages |
 | `library/business-logic/` | Domain knowledge | New learnings |
 | `library/repos/INDEX.md` | Repo guide | Repo changes |
@@ -82,15 +81,13 @@ You are expected to **improve this repo** as you work:
 | `agent-rules/confluence-ctas.md` | Confluence CTA standards | New Confluence pages |
 | `agent-rules/dictionary-maintenance.md` | LGC Business Dictionary upkeep | New terms discovered |
 
-## Task vs Ticket Organization
+## Task Folder Structure
 
 **`work/tasks/<TICKET-ID>/`** — All artifacts for a task:
-- `README.md` — Summary and links
-- `audit.sql` — SQL investigation file
-- `schema-audit.md`, `looker-audit.md` — Detailed findings
-- Any other deliverables
-
-**`work/tickets/<TICKET-ID>/`** — Lightweight index (deprecated, migrate to tasks)
+- `README.md` — Summary, links, findings
+- `*.sql` — SQL investigation/implementation files
+- `*.md` — Audit docs (schema-audit.md, looker-audit.md, etc.)
+- `*.csv` — Small data exports (large ones go to `~/Downloads/`)
 
 This keeps everything for a task **together in one folder** that gets pushed to GitHub.
 
