@@ -72,7 +72,8 @@ You are expected to **improve this repo** as you work:
 
 | Path | Purpose | Update When |
 |------|---------|-------------|
-| `work/tickets/<ID>/` | Per-ticket docs | Any ticket work |
+| `work/tasks/<ID>/` | **Per-task artifacts** (SQL, audit docs, findings) | Any task work |
+| `work/tickets/<ID>/` | Ticket summaries (links to tasks) | New tickets |
 | `work/tickets/INDEX.md` | Master ticket list | New tickets |
 | `work/confluence/README.md` | Confluence links | New pages |
 | `library/business-logic/` | Domain knowledge | New learnings |
@@ -80,6 +81,18 @@ You are expected to **improve this repo** as you work:
 | `agent-rules/` | Working conventions | Process changes |
 | `agent-rules/confluence-ctas.md` | Confluence CTA standards | New Confluence pages |
 | `agent-rules/dictionary-maintenance.md` | LGC Business Dictionary upkeep | New terms discovered |
+
+## Task vs Ticket Organization
+
+**`work/tasks/<TICKET-ID>/`** — All artifacts for a task:
+- `README.md` — Summary and links
+- `audit.sql` — SQL investigation file
+- `schema-audit.md`, `looker-audit.md` — Detailed findings
+- Any other deliverables
+
+**`work/tickets/<TICKET-ID>/`** — Lightweight index (deprecated, migrate to tasks)
+
+This keeps everything for a task **together in one folder** that gets pushed to GitHub.
 
 ## Confluence Integration
 

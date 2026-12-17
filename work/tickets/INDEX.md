@@ -8,6 +8,7 @@ Master index of all Jira tickets documented in this repository.
 
 | Key | Type | Status | Created | Summary | Folder | Cross-References |
 |-----|------|--------|---------|---------|--------|------------------|
+| [CIA-6614](https://letsgetchecked.atlassian.net/browse/CIA-6614) | Task | In Progress | 2026-12-02 | Dependency & Impact Mapping - Dashboards | [../tasks/CIA-6614/](../tasks/CIA-6614/) | Parent: CIA-6604, Initiative: CROS-484 |
 | [CIA-6604](https://letsgetchecked.atlassian.net/browse/CIA-6604) | Epic | To-Do | 2026-12-02 | Scope migration commercial_bp_payer_program - Internal Dashboards | [CIA-6604/](./CIA-6604/) | Child: CIA-6614, CIA-6615, CIA-6616 |
 | [DSRBI-3316](https://letsgetchecked.atlassian.net/browse/DSRBI-3316) | Task | To do | 2026-12-11 | Logic check of Looker Dashboard | [DSRBI-3316/](./DSRBI-3316/) | — |
 | [DE-9512](https://letsgetchecked.atlassian.net/browse/DE-9512) | Bug | To do | 2026-12-09 | Diagnostic Results Duplicate Cleanup & Outlier | [DE-9512/](./DE-9512/) | Confluence: [Duplicates Investigation](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6538002443), Related: DSRBI-3090 |
@@ -60,7 +61,6 @@ The following tickets are referenced or were trivial but do not have dedicated f
 | Key | Summary | Notes |
 |-----|---------|-------|
 | [DSRBI-3264](https://letsgetchecked.atlassian.net/browse/DSRBI-3264) | Unknown | No folder — verify Jira for details |
-| [CIA-6614](https://letsgetchecked.atlassian.net/browse/CIA-6614) | Dependency & Impact Mapping | Child of CIA-6604 |
 | [CIA-6615](https://letsgetchecked.atlassian.net/browse/CIA-6615) | Query & Data Validation | Child of CIA-6604 |
 | [CIA-6616](https://letsgetchecked.atlassian.net/browse/CIA-6616) | Schema & Data Parity Audit | Child of CIA-6604 |
 | [DSRBI-3278](https://letsgetchecked.atlassian.net/browse/DSRBI-3278) | Validate USPS bill with Core/iLayer | Sub-task of DSRBI-3268 |
@@ -104,11 +104,12 @@ The following tickets are referenced or were trivial but do not have dedicated f
 - [DSRBI-3204](./DSRBI-3204/) — Ground Advantage Returns
 
 ### CIA Board Migration
-- [CIA-6604](./CIA-6604/) — Scope commercial_bp_payer_program
+- [CIA-6604](./CIA-6604/) — Scope commercial_bp_payer_program (Epic)
+- [CIA-6614](./CIA-6614/) — Dependency & Impact Mapping (mcbpp→cbpp audit)
 
 ### Administrative
 - [DB-13739](./DB-13739/) — Redshift Access Request
 
 ---
 
-*Last updated: 2026-12-15*
+*Last updated: 2025-07-04*
