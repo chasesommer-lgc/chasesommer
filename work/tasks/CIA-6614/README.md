@@ -67,9 +67,9 @@ All investigation artifacts for this ticket:
 
 | File | Description |
 |------|-------------|
-| [audit.sql](./audit.sql) | Main SQL investigation file with queries and documentation |
-| [schema-audit.md](./schema-audit.md) | Detailed schema comparison between mcbpp and cbpp |
-| [looker-audit.md](./looker-audit.md) | Complete Looker codebase dependency analysis |
+| [CIA-6614_migration_audit.sql](./CIA-6614_migration_audit.sql) | Main SQL investigation file with queries and documentation |
+| [CIA-6614_schema_audit.md](./CIA-6614_schema_audit.md) | Detailed schema comparison between mcbpp and cbpp |
+| [CIA-6614_looker_audit.md](./CIA-6614_looker_audit.md) | Complete Looker codebase dependency analysis |
 
 ## Confluence Pages
 
