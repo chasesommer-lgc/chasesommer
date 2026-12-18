@@ -40,6 +40,32 @@ git add -A && git commit -m "chore: update KB - <desc>" && git push origin main
 - Transition to In Progress when starting
 - Transition to Closed when PR merged
 
+### Comment Style
+
+**Always link relevant resources** when posting Jira comments:
+- GitHub file/PR links for code
+- Confluence page links for documentation
+- Related Jira tickets if applicable
+
+**Tone guidelines:**
+- Collaborative, not finger-pointing
+- "Found an edge case" not "Fixed the bug in X's query"
+- Frame as team progress, not individual fixes
+- Be concise but include context
+
+**Example format:**
+```
+Reviewed the query and ran it against PROD. Found [issue description].
+
+[What was done to address it]
+
+**Resources:**
+- [Description](GitHub link)
+- [Description](Confluence link)
+
+[Next steps / action items]
+```
+
 ## Ad-Hoc Queries
 
 Standard locations:
