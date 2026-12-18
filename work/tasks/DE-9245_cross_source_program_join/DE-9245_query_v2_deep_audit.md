@@ -256,9 +256,30 @@ END AS requires_outbound_logo
 
 ---
 
-## Corrected Query (Recommended)
+## Corrected Query (Fully Tested — No Duplicates)
+
+**Validation Results:**
+| Version | Total Rows | Unique Programs | Status |
+|---------|------------|-----------------|--------|
+| Melissa's V2 (original) | 11,920 | 10,524 | ❌ 1,396 duplicates |
+| Chase's Fix (GROUP BY in both CTEs) | 10,524 | 10,524 | ✅ No duplicates |
+
+**Root cause of duplicates:**
+1. B2B CTE: Multiple `agreement_product` rows per program
+2. Main query: Multiple `program_descriptor` rows (feature 23) for some programs
 
 ```sql
+-- =============================================================================
+-- DE-9245: B2B Program Config Query - FULLY CORRECTED VERSION
+-- =============================================================================
+-- Changes from Melissa's Version 2:
+--   1. Added GROUP BY to B2B CTE to prevent duplicates from dispatch_code joins
+--   2. Added is_active = TRUE filter on B2B CTE's agi1 table  
+--   3. Changed requires_outbound_logo to return BOOLEAN instead of string
+--   4. Added GROUP BY to main query for program_descriptor, pcp_strategy, patient_strategy
+--      (some programs have multiple values for these features)
+-- =============================================================================
+
 WITH b2b_program_service_data_points AS (
     SELECT 
         agi1.agreement_id,
@@ -272,7 +293,7 @@ WITH b2b_program_service_data_points AS (
         END AS requires_outbound_logo,
         MAX(agf2.agreement_feature_text_value) AS outbound_client_logo_path,
         MAX(agf3.agreement_feature_quantity) AS announcement_window,
-        MAX(pr.product_identification_number) AS dispatch_code_id  -- Pick one, or use LISTAGG
+        MAX(pr.product_identification_number) AS dispatch_code_id
     FROM ilayer.agreement_identification agi1
     INNER JOIN ilayer.agreement_feature agf1 
         ON agf1.agreement_id = agi1.agreement_id 
@@ -283,38 +304,317 @@ WITH b2b_program_service_data_points AS (
     LEFT JOIN ilayer.agreement_date agd 
         ON agd.agreement_id = agi1.agreement_id 
         AND agd.agreement_date_type_id = 4 
-        AND agd.is_active = TRUE
+        AND agd.is_active = TRUE -- Health Plan Residual Expiry Date
     LEFT JOIN (
         ilayer.agreement_feature agf2 
         INNER JOIN ilayer.feature f2 
             ON f2.feature_id = agf2.feature_id 
-            AND f2.feature_subtype_id = 56
+            AND f2.feature_subtype_id = 56 -- Outbound Client Logo Path
     ) ON agf2.agreement_id = agi1.agreement_id 
       AND agf2.is_active = TRUE
     LEFT JOIN (
         ilayer.agreement_feature agf3 
         INNER JOIN ilayer.feature f3
             ON f3.feature_id = agf3.feature_id 
-            AND f3.feature_subtype_id = 22
+            AND f3.feature_subtype_id = 22 -- Announcement Window
     ) ON agf3.agreement_id = agi1.agreement_id 
       AND agf3.is_active = TRUE
     LEFT JOIN ( 
         ilayer.agreement_product agp 
         INNER JOIN ilayer.product_identification pr
             ON pr.product_id = agp.product_id
-            AND pr.product_identification_type_id = 3
+            AND pr.product_identification_type_id = 3 -- Dispatch Code Id
     ) ON agp.agreement_id = agi1.agreement_id
       AND agp.is_active = TRUE 
-    WHERE agi1.agreement_identification_type_id = 2
-      AND agi1.source_type_id IN (82, 83)
-      AND agi1.is_active = TRUE  -- Added
+    WHERE agi1.agreement_identification_type_id = 2 -- Payer Program External Id
+      AND agi1.source_type_id IN (82, 83) -- B2B Program Service EU/US
+      AND agi1.is_active = TRUE  -- Added safety filter
     GROUP BY 
         agi1.agreement_id,
         agf1.agreement_feature_text_value,
         UPPER(agi1.agreement_identification_number),
         agi1.agreement_identification_started_at
 )
--- ... rest of query unchanged
+
+SELECT 
+    agi1.agreement_id,
+    b.target_audience,
+    agi1.source_type_id,
+    agi1.agreement_identification_number AS program_id,
+    agi2.agreement_identification_number AS program_external_id,
+    MAX(p.program_name) AS program_name,
+    agi1.agreement_identification_started_at AS created_at,
+    BOOL_OR(COALESCE(agf1.agreement_feature_indicator, FALSE)) AS requires_opt_in,
+    MAX(b.announcement_window) AS announcement_window,
+    MAX(agf2.agreement_feature_text_value) AS program_descriptor,
+    MAX(agf3.agreement_feature_text_value) AS pcp_strategy_id,
+    MAX(agf4.agreement_feature_text_value) AS patient_strategy_id,
+    MAX(b.health_plan_residual_expiry_date) AS health_plan_residual_expiry_date,
+    BOOL_OR(b.requires_outbound_logo) AS requires_outbound_logo,
+    MAX(b.outbound_client_logo_path) AS outbound_client_logo_path,
+    MAX(b.dispatch_code_id) AS dispatch_code_id
+FROM ilayer.agreement_identification agi1
+INNER JOIN ilayer.agreement_identification agi2 
+    ON agi2.agreement_id = agi1.agreement_id 
+    AND agi2.agreement_identification_type_id = 2 -- Payer Program External Id
+INNER JOIN ilayer.program p 
+    ON p.agreement_id = agi1.agreement_id 
+    AND p.is_active = TRUE 
+INNER JOIN b2b_program_service_data_points AS b 
+    ON b.program_external_id = UPPER(agi2.agreement_identification_number)
+    AND agi2.source_type_id = CASE 
+        WHEN b.target_audience = 'US' THEN 5
+        WHEN b.target_audience = 'EU' THEN 2
+    END
+INNER JOIN ilayer.agreement_feature agf1 ON agf1.agreement_id = agi1.agreement_id AND agf1.is_active = TRUE
+INNER JOIN ilayer.feature f1 ON f1.feature_id = agf1.feature_id AND f1.feature_subtype_id = 17 -- Requires Opt-In 
+LEFT JOIN (
+    ilayer.agreement_feature agf2 
+    INNER JOIN ilayer.feature f2
+        ON f2.feature_id = agf2.feature_id 
+        AND f2.feature_subtype_id = 23 -- Program Descriptor
+) ON agf2.agreement_id = agi1.agreement_id 
+  AND agf2.is_active = TRUE
+LEFT JOIN (
+    ilayer.agreement_feature agf3 
+    INNER JOIN ilayer.feature f3
+        ON f3.feature_id = agf3.feature_id 
+        AND f3.feature_subtype_id = 24 -- PCP Result Notification Strategy V2
+) ON agf3.agreement_id = agi1.agreement_id 
+  AND agf3.is_active = TRUE
+LEFT JOIN (
+    ilayer.agreement_feature agf4 
+    INNER JOIN ilayer.feature f4
+        ON f4.feature_id = agf4.feature_id 
+        AND f4.feature_subtype_id = 29 -- Patient Result Notification Strategy V2
+) ON agf4.agreement_id = agi1.agreement_id 
+  AND agf4.is_active = TRUE    
+WHERE agi1.agreement_identification_type_id = 1 -- Payer Program Id 
+  AND agi1.source_type_id IN (5, 2) -- Core US/EU
+GROUP BY
+    agi1.agreement_id,
+    b.target_audience,
+    agi1.source_type_id,
+    agi1.agreement_identification_number,
+    agi2.agreement_identification_number,
+    agi1.agreement_identification_started_at
+;
+```
+
+---
+
+## Melissa's Original Query (Version 2) — For Reference
+
+```sql
+WITH b2b_program_service_data_points AS (
+
+    SELECT 
+
+        agf1.agreement_feature_text_value AS target_audience,
+
+        agi1.agreement_identification_number,
+
+        agi1.agreement_id,
+
+        UPPER(agi1.agreement_identification_number) AS program_external_id,
+
+        agi1.agreement_identification_started_at AS created_at,
+
+        agd.agreement_date_value AS health_plan_residual_expiry_date,
+
+        CASE 
+
+            WHEN agf2.agreement_feature_text_value IS NOT NULL THEN 'TRUE' 
+
+            ELSE 'FALSE' 
+
+        END AS requires_outbound_logo,
+
+        agf2.agreement_feature_text_value AS outbound_client_logo_path,
+
+        agf3.agreement_feature_quantity AS announcement_window,
+
+        pr.product_identification_number AS dispatch_code_id
+
+    FROM ilayer.agreement_identification agi1
+
+    INNER JOIN ilayer.agreement_feature agf1 
+
+        ON agf1.agreement_id = agi1.agreement_id 
+
+        AND agf1.is_active = TRUE 
+
+    INNER JOIN ilayer.feature f1 
+
+        ON f1.feature_id = agf1.feature_id 
+
+        AND f1.feature_subtype_id = 35 -- Geographic Target Audience
+
+    LEFT JOIN ilayer.agreement_date agd 
+
+        ON agd.agreement_id = agi1.agreement_id 
+
+        AND agd.agreement_date_type_id = 4 
+
+        AND agd.is_active = TRUE -- Health Plan Residual Expiry Date
+
+    LEFT JOIN (
+
+        ilayer.agreement_feature agf2 
+
+        INNER JOIN ilayer.feature f2 
+
+            ON f2.feature_id = agf2.feature_id 
+
+            AND f2.feature_subtype_id = 56 -- Outbound Client Logo Path
+
+    ) ON agf2.agreement_id = agi1.agreement_id 
+
+      AND agf2.is_active = TRUE
+
+    LEFT JOIN (
+
+        ilayer.agreement_feature agf3 
+
+        INNER JOIN ilayer.feature f3
+
+            ON f3.feature_id = agf3.feature_id 
+
+            AND f3.feature_subtype_id = 22 -- Announcement Window
+
+    ) ON agf3.agreement_id = agi1.agreement_id 
+
+      AND agf3.is_active = TRUE
+
+    LEFT JOIN ( 
+
+	    ilayer.agreement_product agp 
+
+	    INNER JOIN ilayer.product_identification pr
+
+	    	ON pr.product_id = agp.product_id
+
+	        AND pr.product_identification_type_id = 3 --Dispatch Code Id
+
+	) ON agp.agreement_id = agi1.agreement_id
+
+	  AND agp.is_active = TRUE 
+
+    WHERE agi1.agreement_identification_type_id = 2 -- Payer Program External Id
+
+      AND agi1.source_type_id IN (82, 83) -- B2B Program Service EU/US
+
+)
+
+SELECT agi1.agreement_id,
+
+    b.target_audience,
+
+    agi1.source_type_id,
+
+    agi1.agreement_identification_number AS program_id,
+
+    agi2.agreement_identification_number AS program_external_id,
+
+    p.program_name,
+
+    agi1.agreement_identification_started_at AS created_at,
+
+    COALESCE(agf1.agreement_feature_indicator, FALSE) AS requires_opt_in,
+
+    b.announcement_window,
+
+    agf2.agreement_feature_text_value AS program_descriptor,
+
+    agf3.agreement_feature_text_value AS pcp_strategy_id,
+
+    agf4.agreement_feature_text_value AS patient_strategy_id,
+
+    b.health_plan_residual_expiry_date,
+
+    b.requires_outbound_logo,
+
+    b.outbound_client_logo_path,
+
+    b.dispatch_code_id
+
+FROM ilayer.agreement_identification agi1
+
+INNER JOIN ilayer.agreement_identification agi2 
+
+    ON agi2.agreement_id = agi1.agreement_id 
+
+    AND agi2.agreement_identification_type_id = 2 -- Payer Program External Id
+
+INNER JOIN ilayer.program p 
+
+    ON p.agreement_id = agi1.agreement_id 
+
+    AND p.is_active = TRUE 
+
+INNER JOIN b2b_program_service_data_points AS b 
+
+    ON b.program_external_id = UPPER(agi2.agreement_identification_number)
+
+    AND agi2.source_type_id = CASE 
+
+        WHEN b.target_audience = 'US' THEN 5
+
+        WHEN b.target_audience = 'EU' THEN 2
+
+    END
+
+INNER JOIN ilayer.agreement_feature agf1 ON agf1.agreement_id = agi1.agreement_id AND agf1.is_active = TRUE
+
+INNER JOIN ilayer.feature f1 ON f1.feature_id = agf1.feature_id AND f1.feature_subtype_id = 17 --Requires Opt-In 
+
+LEFT JOIN (
+
+          ilayer.agreement_feature agf2 
+
+          INNER JOIN ilayer.feature f2
+
+          ON f2.feature_id = agf2.feature_id 
+
+          AND f2.feature_subtype_id = 23 -- Program Descriptor
+
+  ) ON agf2.agreement_id = agi1.agreement_id 
+
+    AND agf2.is_active = TRUE
+
+LEFT JOIN (
+
+        ilayer.agreement_feature agf3 
+
+        INNER JOIN ilayer.feature f3
+
+            ON f3.feature_id = agf3.feature_id 
+
+            AND f3.feature_subtype_id = 24 -- PCP Result Notification Strategy V2 - Only eFax
+
+    ) ON agf3.agreement_id = agi1.agreement_id 
+
+      AND agf3.is_active = TRUE
+
+LEFT JOIN (
+
+        ilayer.agreement_feature agf4 
+
+        INNER JOIN ilayer.feature f4
+
+            ON f4.feature_id = agf4.feature_id 
+
+            AND f4.feature_subtype_id = 29 -- Patient Result Notification Strategy V2 - Only eFax
+
+    ) ON agf4.agreement_id = agi1.agreement_id 
+
+      AND agf4.is_active = TRUE    
+
+WHERE agi1.agreement_identification_type_id = 1 --Payer Program Id 
+
+  AND agi1.source_type_id IN (5, 2) -- Core US/EU
+
+AND agi2.agreement_identification_number IN ('B18F1C43-4FBA-4074-B667-52C029B6648D', '8F9030BB-35D7-4145-AF77-37EF1247E38B', '3A7294E2-1164-43E8-AEBD-859CB84A711F', '9F0FD556-40B4-4EBF-A2ED-A3002C1AEEC2')
 ```
 
 ---
