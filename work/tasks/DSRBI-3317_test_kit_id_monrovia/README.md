@@ -16,6 +16,65 @@ Data pull for all kits received at the Monrovia lab (InSource Diagnostics) in 20
 
 **Deliverable**: CSV with LGC Code, Alpha Code, and Test Kit ID for ~2.2 million kits.
 
+---
+
+## Stakeholder Summary (Plain English)
+
+### What This Data Contains
+A list of every test kit that was physically received at the Monrovia lab (InSource Diagnostics) from January 1, 2025 through December 18, 2026.
+
+### Key Numbers
+
+| Metric | Value |
+|--------|-------|
+| **Total Rows** | 2,186,149 |
+| **Unique Test Kits** | 2,176,937 |
+| **Date Range** | Jan 1, 2025 → Dec 18, 2026 |
+
+**By Year:**
+| Year | Kits Received | Avg Per Month |
+|------|---------------|---------------|
+| 2025 | 948,481 | ~79,000 |
+| 2026 | 1,237,668 | ~103,000 |
+
+### Why More Rows Than Unique Kits?
+About 9,200 kits (~0.4%) appear multiple times because they were received at the lab more than once (re-tests, samples needing re-processing). This is normal lab operations.
+
+### Column Descriptions
+
+| Column | Description | Example |
+|--------|-------------|---------|
+| LGC Code | Barcode printed on kit label | LGC-1418-4487-1246 |
+| Alpha Code | 6-character code on kit | DQNNKG |
+| Test Kit ID | Numeric barcode value | 141844871246 |
+| Date Received At Lab | When sample arrived at Monrovia | 2026-12-18 20:14:08 |
+
+### Data Quality Notes
+- ✅ No NULL values in any field
+- ✅ All LGC Codes properly formatted (LGC-XXXX-XXXX-XXXX)
+- ✅ Date range covers full 2025 and 2026 YTD as requested
+- ✅ Only includes kits that actually reached the lab (excludes cancelled, never-returned, etc.)
+
+---
+
+## Ticket Audit
+
+### Requirements Check
+
+| Requirement | Status | Notes |
+|-------------|--------|-------|
+| LGC Code | ✅ | Formatted as LGC-XXXX-XXXX-XXXX |
+| Alpha Code | ✅ | 6-character alphanumeric |
+| Test Kit ID | ✅ | Numeric barcoded_id |
+| Monrovia lab only | ✅ | lab_id = 7 (InSource Diagnostics) |
+| 2025 data | ✅ | Jan 1 - Dec 31, 2025 (948K kits) |
+| 2026 YTD | ✅ | Jan 1 - Dec 18, 2026 (1.2M kits) |
+
+### Ticket Did NOT Request (but we added)
+- **Date Received At Lab** — Added for context since labor/forecast modeling likely needs timing
+
+---
+
 ## Key Findings / Learnings
 
 1. **Monrovia lab identification**: "Monrovia lab" = InSource Diagnostics (lab_id = 7 in `core_dbo_lab`). InSource Diagnostics is headquartered in Monrovia, California.
@@ -58,4 +117,4 @@ None — straightforward ad-hoc data request.
 
 ## Outcome
 
-Pending — query ready, awaiting export completion.
+Pending — query ready, awaiting export completion and stakeholder confirmation.
