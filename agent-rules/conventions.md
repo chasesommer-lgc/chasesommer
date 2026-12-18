@@ -66,3 +66,43 @@ git pull origin main
 2. Push to GitHub
 3. Wait ~30 seconds, refresh Looker IDE
 4. Switch to branch in Looker to preview
+
+## Documentation Triggers
+
+### Must Create/Update Confluence When:
+- **Deep audit completed** — Query review that finds bugs, issues, or improvements
+- **Investigation reveals new knowledge** — Something that wasn't obvious and required digging
+- **Stakeholder-facing deliverable** — Anything shared outside the team
+- **Reusable pattern discovered** — SQL techniques, business logic, system behavior
+
+### ⚠️ AUTONOMOUS ACTION REQUIRED
+
+**After completing any audit, investigation, or query fix:**
+
+1. **Check for existing Confluence page** using ticket ID:
+   ```
+   confluence_search: query="<TICKET-ID>"
+   ```
+
+2. **If page exists → UPDATE IT** with new findings section at top (most recent first):
+   ```
+   confluence_get_page → read current content
+   confluence_update_page → add "## 🆕 [Topic] (Date)" section
+   ```
+
+3. **If no page exists → CREATE ONE** using Personal Documentation template
+
+4. **Always do this automatically** — don't wait for user to ask
+
+### Confluence Update Checklist:
+- [ ] Search for existing page by ticket ID
+- [ ] Get current page content
+- [ ] Add new section with date header (e.g., "## 🆕 Query V2 Audit (December 17, 2026)")
+- [ ] Include: summary, findings, fix/solution, links to files
+- [ ] Update version comment explaining what was added
+- [ ] Update `work/confluence/README.md` if page metadata changed
+
+### Skip Confluence For:
+- Routine queries with no novel findings
+- Minor fixes that don't reveal new information
+- Work already well-documented elsewhere
