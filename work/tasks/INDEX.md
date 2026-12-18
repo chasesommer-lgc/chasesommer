@@ -8,6 +8,7 @@ Master index of all Jira tasks documented in this repository.
 
 | Key | Type | Status | Created | Summary | Folder | Cross-References |
 |-----|------|--------|---------|---------|--------|------------------|
+| [DSRBI-3317](https://letsgetchecked.atlassian.net/browse/DSRBI-3317) | Task | In Progress | 2026-12-16 | Test Kit ID Data Request - Monrovia Lab | [DSRBI-3317_test_kit_id_monrovia/](./DSRBI-3317_test_kit_id_monrovia/) | SQL: `DSRBI-3317_test_kit_id_monrovia.sql` |
 | [CIA-6660](https://letsgetchecked.atlassian.net/browse/CIA-6660) | Spike | In Progress | 2026-12-18 | MV to Data Mart Migration Spike (mcbpp→cbpp) | [CIA-6660/](./CIA-6660/) | Parent: CIA-6604, Related: CIA-6614 |
 | [CIA-6614](https://letsgetchecked.atlassian.net/browse/CIA-6614) | Task | In Progress | 2026-12-02 | Dependency & Impact Mapping - Dashboards | [CIA-6614_migration_dashboard_audit/](./CIA-6614_migration_dashboard_audit/) | Parent: CIA-6604, Initiative: CROS-484 |
 | [CIA-6604](https://letsgetchecked.atlassian.net/browse/CIA-6604) | Epic | To-Do | 2026-12-02 | Scope migration commercial_bp_payer_program - Internal Dashboards | [CIA-6604_commercial_bp_payer_migration/](./CIA-6604_commercial_bp_payer_migration/) | Child: CIA-6614, CIA-6615, CIA-6616, CIA-6660 |
@@ -113,4 +114,4 @@ The following tasks are referenced or were trivial but do not have dedicated fol
 
 ---
 
-*Last updated: 2026-12-17*
+*Last updated: 2026-12-18*
