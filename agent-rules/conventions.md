@@ -2,6 +2,14 @@
 
 Rules for how agents should work with Chase.
 
+## Sharing & Links
+
+**Only share links to `chasesommer` repo** unless explicitly told otherwise.
+- GitHub links: `https://github.com/chasesommer-lgc/chasesommer/...`
+- All task artifacts (SQL, docs, CSVs) live in `chasesommer/work/tasks/<TICKET-ID>/`
+- Never link to other repos (ds-ilayer-queries, etc.) in Jira/Confluence/external comms
+- Other repos are for local work only, not for sharing
+
 ## Git
 
 ### Branches
