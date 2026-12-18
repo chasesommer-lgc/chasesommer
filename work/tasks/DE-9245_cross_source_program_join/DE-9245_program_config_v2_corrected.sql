@@ -9,6 +9,7 @@
 --
 -- Author: Chase Sommer (fix) / Melissa (original)
 -- Created: 2026-12-17
+-- Last Modified: 2026-12-18
 -- =============================================================================
 -- Changes from Melissa's Version 2:
 --   1. Added GROUP BY to B2B CTE to prevent duplicates from dispatch_code joins
@@ -16,6 +17,10 @@
 --   3. Changed requires_outbound_logo to return BOOLEAN instead of string
 --   4. Added GROUP BY to main query for program_descriptor, pcp_strategy, patient_strategy
 --      (some programs have multiple values for these features)
+--
+-- V3 Changes (2026-12-18 - stakeholder feedback):
+--   5. Join to sqlrds_us.core_dbo_dispatch_code to get alphanumeric dispatch_code
+--      (was returning numeric ID like "955", now returns code like "BO29SLGLUNANR")
 --
 -- Validation: 10,524 rows = 10,524 unique programs (no duplicates)
 -- =============================================================================
@@ -95,7 +100,7 @@ select
     , max(b.health_plan_residual_expiry_date) as health_plan_residual_expiry_date
     , bool_or(b.requires_outbound_logo) as requires_outbound_logo
     , max(b.outbound_client_logo_path) as outbound_client_logo_path
-    , max(b.dispatch_code_id) as dispatch_code_id
+    , max(dc.code) as dispatch_code  -- Alphanumeric code like "BO29SLGLUNANR"
 from ilayer.agreement_identification as agi1
 inner join ilayer.agreement_identification as agi2 
     on agi2.agreement_id = agi1.agreement_id 
@@ -135,7 +140,9 @@ left join (
         on f4.feature_id = agf4.feature_id 
         and f4.feature_subtype_id = 29  -- Patient Result Notification Strategy V2
 ) on agf4.agreement_id = agi1.agreement_id 
-  and agf4.is_active = true    
+  and agf4.is_active = true
+left join sqlrds_us.core_dbo_dispatch_code as dc  -- Join to get alphanumeric dispatch code
+    on dc.dispatch_code_id = cast(b.dispatch_code_id as integer)
 where 1=1
     and agi1.agreement_identification_type_id = 1  -- Payer Program Id 
     and agi1.source_type_id in (5, 2)  -- Core US/EU
