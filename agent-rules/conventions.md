@@ -140,3 +140,93 @@ git pull origin main
 - Routine queries with no novel findings
 - Minor fixes that don't reveal new information
 - Work already well-documented elsewhere
+
+
+## Investigation & Audit Standards
+
+### Code Review Is Not Enough
+
+**Never claim an investigation is complete based solely on reading code.**
+
+For any ticket involving logic verification, data audits, or "how does X work" questions:
+
+1. **Read the code** to understand the intended logic
+2. **Write validation queries** against the actual data sources to confirm:
+   - The logic works as documented
+   - Edge cases are handled correctly
+   - Data volumes and distributions match expectations
+3. **Run the queries yourself** — do NOT ask the user to run them
+   - Use Redshift MCP if connected
+   - If MCP is not available, stop and fix the connection first (per jira-git-conventions)
+4. **Analyze the results** and document findings with actual numbers
+5. **Run adversarial checks** to find potential issues:
+   - What if the filter has unexpected values?
+   - Are there nulls where they shouldn't be?
+   - Do the counts make sense?
+
+### Query Execution Responsibility
+
+**The agent runs queries, not the user.**
+
+- If Redshift MCP is connected → run queries directly
+- If MCP tools not loading → ask user to restart Kiro (MCP reconnects on restart)
+- Never say "run this and let me know" — that's the agent's job
+- Never use Python scripts or psql as workarounds — use the MCP
+- Present findings WITH actual query results, not just the SQL
+
+### Adversarial Audit Checklist
+
+When auditing Looker dashboards or queries:
+
+| Check | What to Validate |
+|-------|------------------|
+| **Filter effectiveness** | Query with/without each filter — does it actually filter? |
+| **Data freshness** | When was the underlying data last updated? |
+| **Edge cases** | Nulls, empty strings, unexpected values in filter columns |
+| **Counts sanity** | Do row counts match expectations? Compare to related sources |
+| **Logic correctness** | Replicate the calculation in SQL, compare to dashboard output |
+| **Hidden assumptions** | What implicit filters exist in joins or derived tables? |
+
+### Output Requirements
+
+Investigation README.md files must include:
+
+1. **Findings from code review** — what the code says
+2. **Validation queries run** — actual SQL executed against prod
+3. **Query results summary** — what the data shows
+4. **Discrepancies found** — where code != reality
+5. **Confidence level** — how sure are we the analysis is complete?
+
+### Example Validation Approach
+
+For "how is Date_Diff calculated?":
+```sql
+-- Don't just read the LookML, run the actual calculation
+select
+      preferred_dispatch_time
+    , current_date as today
+    , datediff('day', preferred_dispatch_time, current_date) as calculated_delay
+    , count(*) as row_count
+from source_table
+where [same filters as dashboard]
+group by 1, 2, 3
+order by calculated_delay desc
+limit 20
+;
+```
+
+For "does filter X exclude Y?":
+```sql
+-- Check what values actually exist
+select
+      filter_column
+    , count(*) as row_count
+from source_table
+group by 1
+order by 2 desc
+;
+
+-- Then verify the filter works
+select count(*) from source_table where filter_column = '0';  -- included
+select count(*) from source_table where filter_column != '0'; -- excluded
+```
