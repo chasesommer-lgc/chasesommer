@@ -276,19 +276,25 @@ select count(*) from source_table where filter_column != '0'; -- excluded
 
 ### Confluence MCP
 
-**If `confluence_create_page` or other tools fail with "GoneException: This deprecated endpoint has been removed":**
+**Current Status (December 2026):** Confluence page creation/reading is BROKEN for API token auth.
 
-This means the `mcp-atlassian` package is using Atlassian's deprecated V1 REST API (`/rest/api/content`), which Atlassian removed in 2026.
+**Root Cause:** Atlassian deprecated their V1 REST API (`/rest/api/content`). The `mcp-atlassian` package (v0.24.10) only uses V2 API for OAuth authentication. With API tokens (what we use), it falls back to V1 which no longer exists.
+
+**GitHub Issue:** https://github.com/sooperset/mcp-atlassian/issues/1303
 
 **Workaround:**
-1. Save page content to `confluence_page_content.md` in the task folder
-2. Tell user to create the page manually in Confluence
-3. Note that the repo copy is the source of truth
+1. Save page content to `confluence_page_content.md` in the task folder (required anyway as backup)
+2. Tell user to create/update the page manually in Confluence
+3. The repo copy is the source of truth
 
-**To fix permanently:**
-- Check for newer `mcp-atlassian` version: `uvx mcp-atlassian --version`
-- Look for updates at https://github.com/sooperset/mcp-atlassian
-- May need to update `~/.kiro/settings/mcp.json` to use a newer/forked package
+**To fix permanently (requires action from user):**
+- Option A: Switch to official Atlassian MCP server (OAuth-based, cloud-hosted at `https://mcp.atlassian.com/v2/mcp`) — requires org admin setup
+- Option B: Wait for `mcp-atlassian` to release a fix that uses V2 API for all Cloud auth modes
+- Option C: Check periodically if newer version fixes it: `uvx mcp-atlassian --version`
+
+**What still works:**
+- `confluence_search` — CQL search still uses a working endpoint
+- Jira tools — different API, not affected
 
 ### Jira MCP
 
