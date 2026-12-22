@@ -101,6 +101,38 @@ git pull origin main
 3. Wait ~30 seconds, refresh Looker IDE
 4. Switch to branch in Looker to preview
 
+## Standard Task Workflow
+
+**Every ticket follows this workflow:**
+
+1. **Create task folder** in `chasesommer/work/tasks/<TICKET-ID>_<short_description>/`
+   - `README.md` — Summary, findings, learnings
+   - `*.sql` — SQL files used in investigation
+   - `confluence_page_content.md` — Copy of Confluence page content (source of truth in repo)
+
+2. **Run validation queries** via Redshift MCP (not manually, not via Python scripts)
+
+3. **Document findings** in README.md with actual query results
+
+4. **Create Confluence page** in Chase's space with findings
+   - If MCP fails, save content to `confluence_page_content.md` and create manually
+   - Always keep a copy of Confluence content in the repo
+
+5. **Post to Jira** with summary and links to GitHub/Confluence
+
+6. **Update INDEX.md** with new task entry
+
+7. **Commit and push** to chasesommer repo
+
+### Confluence Content in Repo
+
+Always save Confluence page content as `confluence_page_content.md` in the task folder:
+- Acts as version-controlled backup
+- Source of truth if Confluence page is edited/deleted
+- Useful when MCP is broken (see troubleshooting below)
+
+---
+
 ## Documentation Triggers
 
 ### Must Create/Update Confluence When:
@@ -230,3 +262,34 @@ order by 2 desc
 select count(*) from source_table where filter_column = '0';  -- included
 select count(*) from source_table where filter_column != '0'; -- excluded
 ```
+
+
+---
+
+## MCP Troubleshooting
+
+### Redshift MCP
+
+**If `redshift::query` tool not loading:**
+- Ask user to restart Kiro (MCP reconnects on restart)
+- Do NOT use Python scripts or psql as workarounds
+
+### Confluence MCP
+
+**If `confluence_create_page` or other tools fail with "GoneException: This deprecated endpoint has been removed":**
+
+This means the `mcp-atlassian` package is using Atlassian's deprecated V1 REST API (`/rest/api/content`), which Atlassian removed in 2026.
+
+**Workaround:**
+1. Save page content to `confluence_page_content.md` in the task folder
+2. Tell user to create the page manually in Confluence
+3. Note that the repo copy is the source of truth
+
+**To fix permanently:**
+- Check for newer `mcp-atlassian` version: `uvx mcp-atlassian --version`
+- Look for updates at https://github.com/sooperset/mcp-atlassian
+- May need to update `~/.kiro/settings/mcp.json` to use a newer/forked package
+
+### Jira MCP
+
+Jira tools (`jira_get_issue`, `jira_add_comment`, etc.) typically still work because they use different endpoints. If they break with similar errors, the same V1→V2 API migration issue applies.
