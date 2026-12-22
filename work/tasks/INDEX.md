@@ -14,7 +14,7 @@ Master index of all Jira tasks documented in this repository.
 | [CIA-6614](https://letsgetchecked.atlassian.net/browse/CIA-6614) | Task | In Progress | 2026-12-02 | Dependency & Impact Mapping - Dashboards | [CIA-6614_migration_dashboard_audit/](./CIA-6614_migration_dashboard_audit/) | Parent: CIA-6604, Initiative: CROS-484 |
 | [CIA-6604](https://letsgetchecked.atlassian.net/browse/CIA-6604) | Epic | To-Do | 2026-12-02 | Scope migration commercial_bp_payer_program - Internal Dashboards | [CIA-6604_commercial_bp_payer_migration/](./CIA-6604_commercial_bp_payer_migration/) | Child: CIA-6614, CIA-6615, CIA-6616, CIA-6660 |
 | [DSRBI-3316](https://letsgetchecked.atlassian.net/browse/DSRBI-3316) | Task | In Progress | 2026-12-11 | Logic check of Looker Dashboard | [DSRBI-3316_orders_dispatch_logic_check/](./DSRBI-3316_orders_dispatch_logic_check/) | Dashboard: Orders to be Dispatch (ID 647) |
-| [DE-9512](https://letsgetchecked.atlassian.net/browse/DE-9512) | Bug | To do | 2026-12-09 | Diagnostic Results Duplicate Cleanup & Outlier | [DE-9512_diagnostic_results_cleanup/](./DE-9512_diagnostic_results_cleanup/) | Confluence: [Duplicates Investigation](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6538002443), Related: DSRBI-3090 |
+| [DE-9512](https://letsgetchecked.atlassian.net/browse/DE-9512) | Bug | In Progress | 2026-12-09 | Diagnostic Results Duplicate Cleanup & Outlier | [DE-9512_diagnostic_results_duplicates/](./DE-9512_diagnostic_results_duplicates/) | Related: DE-9108, DE-9546, DSRBI-3090 |
 | [DSRBI-3310](https://letsgetchecked.atlassian.net/browse/DSRBI-3310) | Task | In Progress | 2026-12-04 | Investigate Table Replacement in Diagnostic Results | [DSRBI-3310_table_replacement_investigation/](./DSRBI-3310_table_replacement_investigation/) | Confluence: [Table Replacement](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6554812418), SQL: `DSRBI-3310_table_replacement_investigation.sql` |
 | [DSRBI-3309](https://letsgetchecked.atlassian.net/browse/DSRBI-3309) | Task | In Progress | 2026-12-03 | Validate Query for B2B Programs and Core | [DSRBI-3309_b2b_programs_validation/](./DSRBI-3309_b2b_programs_validation/) | Related: DE-9245 |
 | [DSRBI-3090](https://letsgetchecked.atlassian.net/browse/DSRBI-3090) | Task | Blocked | 2026-06-09 | Investigate Duplicated Diagnostic Results | [DSRBI-3090_diagnostic_results_duplicates/](./DSRBI-3090_diagnostic_results_duplicates/) | Confluence: [Duplicates Investigation](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6538002443), SQL: `DSRBI-3090_diagnostic_results_qa.sql`, Library: [results/duplicates.md](../../library/business-logic/results/duplicates.md) |
@@ -83,7 +83,7 @@ The following tasks are referenced or were trivial but do not have dedicated fol
 - [DE-8880_duplicate_active_features/](./DE-8880_duplicate_active_features/) — Duplicate Active Features (bug fix)
 - [DE-8885_missing_eu_data/](./DE-8885_missing_eu_data/) — Missing EU Data (bug fix)
 - [DSRBI-3090_diagnostic_results_duplicates/](./DSRBI-3090_diagnostic_results_duplicates/) — Diagnostic Results Duplicates (blocked)
-- [DE-9512_diagnostic_results_cleanup/](./DE-9512_diagnostic_results_cleanup/) — Duplicate Cleanup Request
+- [DE-9512_diagnostic_results_duplicates/](./DE-9512_diagnostic_results_duplicates/) — Duplicate Cleanup Request (4 root causes identified)
 
 ### Looker Dashboards
 - [OM-22633_looker_appointments_missing/](./OM-22633_looker_appointments_missing/) — Onsite Appointments Missing (PDT refresh issue)
@@ -116,4 +116,4 @@ The following tasks are referenced or were trivial but do not have dedicated fol
 
 ---
 
-*Last updated: 2026-12-21*
+*Last updated: 2026-12-22*
