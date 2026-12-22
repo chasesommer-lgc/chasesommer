@@ -140,8 +140,13 @@ git pull origin main
 3. **Document findings** in README.md with actual query results
 
 4. **Create Confluence page** in Chase's space with findings
-   - If MCP fails, save content to `confluence_page_content.md` and create manually
-   - Always keep a copy of Confluence content in the repo
+   - **Confluence MCP is currently broken** (V1 API deprecated) — page create/read/update tools fail
+   - **Workaround (REQUIRED):**
+     1. Use `confluence_search` to find existing page (this still works)
+     2. Save full page content to `confluence_page_content.md` in task folder
+     3. Tell user to create/update manually with the page link
+   - The repo copy (`confluence_page_content.md`) is the source of truth
+   - **Do NOT skip this step** just because the MCP is broken — the content file IS the deliverable
 
 5. **Post to Jira** with summary and links to GitHub/Confluence
 
