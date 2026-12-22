@@ -8,12 +8,12 @@ Master index of all Jira tasks documented in this repository.
 
 | Key | Type | Status | Created | Summary | Folder | Cross-References |
 |-----|------|--------|---------|---------|--------|------------------|
-| [OM-22633](https://letsgetchecked.atlassian.net/browse/OM-22633) | Bug | In Progress | 2027-01-23 | Looker Onsite Appointments Missing for Optum | [OM-22633_looker_appointments_missing/](./OM-22633_looker_appointments_missing/) | Root cause: Looker PDT stale data |
+| [OM-22633](https://letsgetchecked.atlassian.net/browse/OM-22633) | Incident | Resolved | 2026-12-17 | Looker Onsite Appointments Missing for Optum | [OM-22633_looker_appointments_missing/](./OM-22633_looker_appointments_missing/) | Root cause: PDT timing - patient records created after 9am refresh, ticket filed at 2:28pm before 7pm refresh |
 | [DSRBI-3317](https://letsgetchecked.atlassian.net/browse/DSRBI-3317) | Task | In Progress | 2026-12-16 | Test Kit ID Data Request - Monrovia Lab | [DSRBI-3317_test_kit_id_monrovia/](./DSRBI-3317_test_kit_id_monrovia/) | SQL: `DSRBI-3317_test_kit_id_monrovia.sql` |
 | [CIA-6660](https://letsgetchecked.atlassian.net/browse/CIA-6660) | Spike | In Progress | 2026-12-18 | MV to Data Mart Migration Spike (mcbpp→cbpp) | [CIA-6660/](./CIA-6660/) | Parent: CIA-6604, Related: CIA-6614 |
 | [CIA-6614](https://letsgetchecked.atlassian.net/browse/CIA-6614) | Task | In Progress | 2026-12-02 | Dependency & Impact Mapping - Dashboards | [CIA-6614_migration_dashboard_audit/](./CIA-6614_migration_dashboard_audit/) | Parent: CIA-6604, Initiative: CROS-484 |
 | [CIA-6604](https://letsgetchecked.atlassian.net/browse/CIA-6604) | Epic | To-Do | 2026-12-02 | Scope migration commercial_bp_payer_program - Internal Dashboards | [CIA-6604_commercial_bp_payer_migration/](./CIA-6604_commercial_bp_payer_migration/) | Child: CIA-6614, CIA-6615, CIA-6616, CIA-6660 |
-| [DSRBI-3316](https://letsgetchecked.atlassian.net/browse/DSRBI-3316) | Task | To do | 2026-12-11 | Logic check of Looker Dashboard | [DSRBI-3316_looker_logic_check/](./DSRBI-3316_looker_logic_check/) | — |
+| [DSRBI-3316](https://letsgetchecked.atlassian.net/browse/DSRBI-3316) | Task | In Progress | 2026-12-11 | Logic check of Looker Dashboard | [DSRBI-3316_orders_dispatch_logic_check/](./DSRBI-3316_orders_dispatch_logic_check/) | Dashboard: Orders to be Dispatch (ID 647) |
 | [DE-9512](https://letsgetchecked.atlassian.net/browse/DE-9512) | Bug | To do | 2026-12-09 | Diagnostic Results Duplicate Cleanup & Outlier | [DE-9512_diagnostic_results_cleanup/](./DE-9512_diagnostic_results_cleanup/) | Confluence: [Duplicates Investigation](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6538002443), Related: DSRBI-3090 |
 | [DSRBI-3310](https://letsgetchecked.atlassian.net/browse/DSRBI-3310) | Task | In Progress | 2026-12-04 | Investigate Table Replacement in Diagnostic Results | [DSRBI-3310_table_replacement_investigation/](./DSRBI-3310_table_replacement_investigation/) | Confluence: [Table Replacement](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6554812418), SQL: `DSRBI-3310_table_replacement_investigation.sql` |
 | [DSRBI-3309](https://letsgetchecked.atlassian.net/browse/DSRBI-3309) | Task | In Progress | 2026-12-03 | Validate Query for B2B Programs and Core | [DSRBI-3309_b2b_programs_validation/](./DSRBI-3309_b2b_programs_validation/) | Related: DE-9245 |
@@ -90,7 +90,7 @@ The following tasks are referenced or were trivial but do not have dedicated fol
 - [DSRBI-3310_table_replacement_investigation/](./DSRBI-3310_table_replacement_investigation/) — Table Replacement Investigation
 - [DSRBI-3286_fuze_results_summary_rebrand/](./DSRBI-3286_fuze_results_summary_rebrand/) — Results Summary Rebrand (Fuze)
 - [DSRBI-3276_fuze_demographics_rebrand/](./DSRBI-3276_fuze_demographics_rebrand/) — Results Demographics Rebrand (Fuze)
-- [DSRBI-3316_looker_logic_check/](./DSRBI-3316_looker_logic_check/) — Orders to Dispatch Logic Check
+- [DSRBI-3316_orders_dispatch_logic_check/](./DSRBI-3316_orders_dispatch_logic_check/) — Orders to Dispatch Logic Check
 - [DSRBI-3087_monrovia_barcode_call_logs/](./DSRBI-3087_monrovia_barcode_call_logs/) — Monrovia Barcode Call Logs
 - [DSRBI-3091_temp_campaign_looker/](./DSRBI-3091_temp_campaign_looker/) — Temp Campaign Addition
 - [DSRBI-3100_workforce_tats_fix/](./DSRBI-3100_workforce_tats_fix/) — Workforce TATs Fix
@@ -116,4 +116,4 @@ The following tasks are referenced or were trivial but do not have dedicated fol
 
 ---
 
-*Last updated: 2027-01-23*
+*Last updated: 2026-12-21*
