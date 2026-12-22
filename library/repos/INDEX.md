@@ -15,6 +15,17 @@ Guide to all repositories used in data work at LetsGetChecked.
 
 ---
 
+## ⚙️ Setup & Configuration
+
+### MCP Setup Guide
+**How to configure Kiro MCP servers**
+
+- Location: `library/setup/mcp-setup-guide.md`
+- Contains: Configuration templates, troubleshooting, Confluence V2 API workarounds
+- Use when: Setting up a new workspace, debugging MCP issues
+
+---
+
 ## 📊 Data & Analytics
 
 ### ds-ilayer-queries

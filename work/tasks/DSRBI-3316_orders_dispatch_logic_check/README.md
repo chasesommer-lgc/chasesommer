@@ -125,3 +125,5 @@ core_dbo_order_eu_us.reserved_for_automated_dispatch: '0'
 ## Status
 
 ✅ Investigation complete — validated with production queries
+✅ Confluence page created: https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6575521819
+✅ Jira comment posted with findings

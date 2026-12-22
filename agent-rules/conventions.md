@@ -301,26 +301,83 @@ select count(*) from source_table where filter_column != '0'; -- excluded
 
 ### Confluence MCP
 
-**Current Status (December 2026):** Confluence page creation/reading is BROKEN for API token auth.
+**Current Status (December 2026):** All community Confluence MCP packages use deprecated V1 API endpoints.
 
-**Root Cause:** Atlassian deprecated their V1 REST API (`/rest/api/content`). The `mcp-atlassian` package (v0.24.10) only uses V2 API for OAuth authentication. With API tokens (what we use), it falls back to V1 which no longer exists.
+**Root Cause:** Atlassian removed V1 REST API (`/rest/api/content`) on December 2, 2024. All community MCP packages (mcp-atlassian, atlassian-confluence-mcp-server, confluence-mcp-server) still call V1 endpoints for Cloud page CRUD operations, returning HTTP 410 "GoneException".
 
-**GitHub Issue:** https://github.com/sooperset/mcp-atlassian/issues/1303
+**Working Solution: Direct V2 API via curl**
 
-**Workaround:**
-1. Save page content to `confluence_page_content.md` in the task folder (required anyway as backup)
-2. Tell user to create/update the page manually in Confluence
-3. The repo copy is the source of truth
+Since no MCP works, use the Confluence V2 API directly:
 
-**To fix permanently (requires action from user):**
-- Option A: Switch to official Atlassian MCP server (OAuth-based, cloud-hosted at `https://mcp.atlassian.com/v2/mcp`) — requires org admin setup
-- Option B: Wait for `mcp-atlassian` to release a fix that uses V2 API for all Cloud auth modes
-- Option C: Check periodically if newer version fixes it: `uvx mcp-atlassian --version`
+```bash
+# 1. Get space ID (needed for page creation)
+curl -s -u "EMAIL:API_TOKEN" \
+  "https://SITE.atlassian.net/wiki/api/v2/spaces?keys=SPACE_KEY" | python3 -m json.tool
 
-**What still works:**
-- `confluence_search` — CQL search still uses a working endpoint
-- Jira tools — different API, not affected
+# 2. Create page (use numeric spaceId from step 1)
+curl -s -X POST \
+  -u "EMAIL:API_TOKEN" \
+  -H "Content-Type: application/json" \
+  "https://SITE.atlassian.net/wiki/api/v2/pages" \
+  -d '{
+    "spaceId": "NUMERIC_SPACE_ID",
+    "status": "current",
+    "title": "Page Title",
+    "body": {
+      "representation": "storage",
+      "value": "<p>XHTML content here</p>"
+    }
+  }'
+
+# 3. Update page (need pageId and current version)
+curl -s -X PUT \
+  -u "EMAIL:API_TOKEN" \
+  -H "Content-Type: application/json" \
+  "https://SITE.atlassian.net/wiki/api/v2/pages/PAGE_ID" \
+  -d '{
+    "id": "PAGE_ID",
+    "status": "current",
+    "title": "Page Title",
+    "body": {
+      "representation": "storage",
+      "value": "<p>Updated XHTML content</p>"
+    },
+    "version": {
+      "number": CURRENT_VERSION_PLUS_ONE
+    }
+  }'
+
+# 4. Delete page
+curl -s -X DELETE \
+  -u "EMAIL:API_TOKEN" \
+  "https://SITE.atlassian.net/wiki/api/v2/pages/PAGE_ID"
+```
+
+**Key V2 API differences from V1:**
+- Endpoint: `/wiki/api/v2/pages` (not `/wiki/rest/api/content`)
+- Space: Use numeric `spaceId` (not string `spaceKey`)
+- Body: Nested under `body.representation` and `body.value`
+
+**MCP still useful for:**
+- `confluence_search_pages` — search/CQL still works
+- `confluence_get_page` — reading pages may work
+- Reading operations generally more reliable than writes
+
+**Always keep backup:** Save content to `confluence_page_content.md` in task folder.
 
 ### Jira MCP
 
-Jira tools (`jira_get_issue`, `jira_add_comment`, etc.) typically still work because they use different endpoints. If they break with similar errors, the same V1→V2 API migration issue applies.
+**Recommended package:** `mcp-atlassian` (via uvx)
+- Jira API was not deprecated like Confluence V1
+- `jira_get_issue`, `jira_add_comment`, `jira_search` all work
+
+If Jira tools break with 410 errors, Atlassian may have deprecated more endpoints — check their changelog.
+
+### MCP General Troubleshooting
+
+1. **Tools not loading:** Restart Kiro (MCP reconnects on startup)
+2. **Connection errors:** Check `~/.kiro/settings/mcp.json` for typos
+3. **Package not found:** Verify package name on npm (`npm show PACKAGE_NAME`)
+4. **Deprecation errors (410):** Package uses old API — check for updates or use direct API calls
+
+See `library/setup/mcp-setup-guide.md` for full setup instructions.
