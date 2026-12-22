@@ -48,6 +48,27 @@ git add -A && git commit -m "chore: update KB - <desc>" && git push origin main
 - Transition to In Progress when starting
 - Transition to Closed when PR merged
 
+### User Mentions
+
+**When addressing someone in a Jira comment, tag them** using the account ID format:
+
+```
+[~accountid:712020:ef4efe28-d302-4af1-8ab5-ec0adb655310]
+```
+
+The account ID comes from the Jira issue response (assignee, reporter, or comment author fields). This ensures the person gets notified.
+
+**Common account IDs:**
+- George Ciobanu: `712020:ef4efe28-d302-4af1-8ab5-ec0adb655310`
+- Chase Sommer: `712020:eda9ad08-503f-424c-a6a6-5d0a2d56bb32`
+
+**Example:**
+```
+Hi [~accountid:712020:ef4efe28-d302-4af1-8ab5-ec0adb655310],
+
+Here are the sample IDs you requested...
+```
+
 ### Comment Style
 
 **Always link relevant resources** when posting Jira comments:
