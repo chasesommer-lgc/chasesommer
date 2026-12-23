@@ -2,6 +2,36 @@
 
 This guide documents how to set up MCP (Model Context Protocol) servers for Kiro, based on hard-won lessons from December 2026.
 
+## 🚨 TL;DR for Agents Creating Confluence Pages
+
+**MCP Confluence tools are BROKEN.** Use curl instead:
+
+```bash
+# Get credentials from ~/.kiro/settings/mcp.json first, then:
+curl -s -X POST \
+  -u "EMAIL:API_TOKEN" \
+  -H "Content-Type: application/json" \
+  "https://letsgetchecked.atlassian.net/wiki/api/v2/pages" \
+  -d '{
+    "spaceId": "5906333875",
+    "status": "current",
+    "title": "Page Title",
+    "body": {
+      "representation": "storage",
+      "value": "<h2>Content</h2><p>In XHTML format</p>"
+    }
+  }' | python3 -m json.tool
+```
+
+**Key values for Chase's space:**
+- Space ID: `5906333875` (REQUIRED - this is numeric, not the space key)
+- Site: `letsgetchecked.atlassian.net`
+- Content must be XHTML, not markdown
+
+See "Confluence V2 API Reference" section below for full details.
+
+---
+
 ## Overview
 
 MCP servers connect Kiro to external services like databases, Jira, and Confluence. Configuration lives in `~/.kiro/settings/mcp.json`.
@@ -145,36 +175,151 @@ postgresql://USERNAME:PASSWORD@HOST:PORT/DATABASE?sslmode=no-verify
 
 ## Confluence V2 API Reference
 
-Since MCP doesn't work for Confluence writes, use direct API calls:
+Since MCP doesn't work for Confluence writes, use direct API calls via curl.
 
-### Get Space ID (Required for Creating Pages)
+### ⚠️ FOR AGENTS: Step-by-Step Instructions
+
+**DO NOT use Confluence MCP tools for page creation.** They will fail with HTTP 410.
+
+**Instead, use `execute_bash` with curl commands.**
+
+---
+
+### Step 1: Get Credentials from MCP Config
+
+Read the user's MCP config to get credentials:
+
+```bash
+cat ~/.kiro/settings/mcp.json
+```
+
+Extract these values:
+- `CONF_USERNAME` or `CONFLUENCE_USERNAME` → use as EMAIL
+- `CONF_TOKEN` or `PAT` or `CONFLUENCE_API_TOKEN` → use as API_TOKEN
+- Site is `letsgetchecked.atlassian.net` for LGC
+
+---
+
+### Step 2: Get Space ID (REQUIRED - You Cannot Skip This)
+
+The V2 API requires a **numeric space ID**, not the space key string.
+
+**Chase's personal space:**
+- Space Key: `~712020eda9ad08503f424ca6a65d0a2d56bb32`
+- Space ID: `5906333875` (use this in API calls)
+
+If you need a different space, query it:
 
 ```bash
 curl -s -u "EMAIL:API_TOKEN" \
-  "https://SITE.atlassian.net/wiki/api/v2/spaces?keys=SPACE_KEY"
+  "https://letsgetchecked.atlassian.net/wiki/api/v2/spaces?keys=SPACE_KEY" \
+  | python3 -m json.tool
 ```
 
-The response includes `"id": "NUMERIC_ID"` — use this for page creation.
+Look for `"id": "NUMERIC_VALUE"` in the response.
 
-**Personal space keys** look like `~712020eda9ad08503f424ca6a65d0a2d56bb32`
+---
 
-### Create Page
+### Step 3: Create Page
+
+**Complete working example for Chase's space:**
 
 ```bash
 curl -s -X POST \
   -u "EMAIL:API_TOKEN" \
   -H "Content-Type: application/json" \
-  "https://SITE.atlassian.net/wiki/api/v2/pages" \
+  "https://letsgetchecked.atlassian.net/wiki/api/v2/pages" \
   -d '{
-    "spaceId": "NUMERIC_SPACE_ID",
+    "spaceId": "5906333875",
     "status": "current",
-    "title": "Page Title",
+    "title": "YOUR PAGE TITLE HERE",
     "body": {
       "representation": "storage",
-      "value": "<p>XHTML content</p>"
+      "value": "<h2>Section</h2><p>Content in XHTML format</p>"
     }
   }'
 ```
+
+**Critical notes:**
+1. `spaceId` must be the NUMERIC ID (`5906333875`), NOT the space key
+2. `body.value` must be valid XHTML (not markdown)
+3. Escape single quotes in content with `'\''` (shell escape)
+4. The response includes the new page URL in `_links.webui`
+
+---
+
+### Step 4: Handle the Response
+
+A successful create returns JSON with:
+```json
+{
+  "id": "NEW_PAGE_ID",
+  "title": "Your Title",
+  "_links": {
+    "webui": "/spaces/SPACE/pages/ID/Title+Here",
+    "base": "https://letsgetchecked.atlassian.net/wiki"
+  }
+}
+```
+
+Build the full URL: `https://letsgetchecked.atlassian.net/wiki` + `_links.webui`
+
+---
+
+### Complete Agent Workflow Example
+
+Here's what an agent should do to create a Confluence page:
+
+```bash
+# 1. Read credentials (agent already has these from MCP config)
+EMAIL="user@company.com"
+TOKEN="ATATT3x..."
+
+# 2. Create the page (using Chase's space ID)
+curl -s -X POST \
+  -u "$EMAIL:$TOKEN" \
+  -H "Content-Type: application/json" \
+  "https://letsgetchecked.atlassian.net/wiki/api/v2/pages" \
+  -d '{
+    "spaceId": "5906333875",
+    "status": "current", 
+    "title": "TICKET-123: Investigation Results",
+    "body": {
+      "representation": "storage",
+      "value": "<h2>Summary</h2><p>Investigation complete.</p><h2>Findings</h2><ul><li>Finding 1</li><li>Finding 2</li></ul>"
+    }
+  }' | python3 -m json.tool
+```
+
+---
+
+### Converting Markdown to XHTML Storage Format
+
+Confluence requires XHTML, not markdown. Common conversions:
+
+| Markdown | XHTML Storage Format |
+|----------|---------------------|
+| `# Heading 1` | `<h1>Heading 1</h1>` |
+| `## Heading 2` | `<h2>Heading 2</h2>` |
+| `**bold**` | `<strong>bold</strong>` |
+| `*italic*` | `<em>italic</em>` |
+| `[text](url)` | `<a href="url">text</a>` |
+| `- item` | `<ul><li>item</li></ul>` |
+| `1. item` | `<ol><li>item</li></ol>` |
+| `` `code` `` | `<code>code</code>` |
+| `\n\n` (paragraph) | `</p><p>` |
+
+**Tables:**
+```html
+<table>
+  <tbody>
+    <tr><th>Header 1</th><th>Header 2</th></tr>
+    <tr><td>Cell 1</td><td>Cell 2</td></tr>
+  </tbody>
+</table>
+```
+
+---
 
 ### Update Page
 
@@ -182,7 +327,7 @@ curl -s -X POST \
 curl -s -X PUT \
   -u "EMAIL:API_TOKEN" \
   -H "Content-Type: application/json" \
-  "https://SITE.atlassian.net/wiki/api/v2/pages/PAGE_ID" \
+  "https://letsgetchecked.atlassian.net/wiki/api/v2/pages/PAGE_ID" \
   -d '{
     "id": "PAGE_ID",
     "status": "current",
@@ -197,22 +342,39 @@ curl -s -X PUT \
   }'
 ```
 
+**Note:** You must increment the version number. Get current version first by reading the page.
+
+---
+
 ### Delete Page
 
 ```bash
 curl -s -X DELETE \
   -u "EMAIL:API_TOKEN" \
-  "https://SITE.atlassian.net/wiki/api/v2/pages/PAGE_ID"
+  "https://letsgetchecked.atlassian.net/wiki/api/v2/pages/PAGE_ID"
 ```
 
-### V2 API Key Differences
+---
 
-| Aspect | V1 (deprecated) | V2 (current) |
-|--------|-----------------|--------------|
+### V2 API Key Differences from V1
+
+| Aspect | V1 (deprecated, broken) | V2 (current, working) |
+|--------|-------------------------|----------------------|
 | Endpoint | `/wiki/rest/api/content` | `/wiki/api/v2/pages` |
-| Space identifier | `spaceKey` (string) | `spaceId` (numeric) |
+| Space identifier | `spaceKey` (string like `~712...`) | `spaceId` (numeric like `5906333875`) |
 | Body format | `body.storage.value` | `body.representation` + `body.value` |
-| Auth | Same | Same (Basic with API token) |
+| Auth | Basic | Basic (same) |
+
+---
+
+### LGC-Specific Reference Values
+
+| Item | Value |
+|------|-------|
+| Atlassian Site | `letsgetchecked.atlassian.net` |
+| Chase's Space Key | `~712020eda9ad08503f424ca6a65d0a2d56bb32` |
+| Chase's Space ID (use this!) | `5906333875` |
+| API endpoint | `https://letsgetchecked.atlassian.net/wiki/api/v2/pages` |
 
 ## Troubleshooting
 
