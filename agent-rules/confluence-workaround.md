@@ -2,41 +2,50 @@
 inclusion: always
 ---
 
-# Confluence MCP Workaround
+# Confluence Page Creation
 
-**Status:** The Confluence MCP page tools are BROKEN until further notice.
+**The MCP tools are broken. Use curl with the V2 API instead.**
 
-## What's broken
+## Quick Reference
 
-- `confluence_get_page` — fails with "deprecated endpoint removed"
-- `confluence_create_page` — fails with "deprecated endpoint removed"  
-- `confluence_update_page` — fails with "deprecated endpoint removed"
+**Chase's Space ID:** `5906333875` (use this, not the space key)
 
-**Root cause:** Atlassian deprecated their V1 REST API. The `mcp-atlassian` package only uses V2 for OAuth; with API tokens it falls back to V1 which no longer exists.
+## Create a Page
 
-## What still works
+```bash
+curl -s -X POST \
+  -u "chase.sommer@fuzehealth.com:API_TOKEN" \
+  -H "Content-Type: application/json" \
+  "https://letsgetchecked.atlassian.net/wiki/api/v2/pages" \
+  -d '{
+    "spaceId": "5906333875",
+    "status": "current",
+    "title": "TICKET-ID: Page Title",
+    "body": {
+      "representation": "storage",
+      "value": "<h2>Section</h2><p>Content in XHTML</p>"
+    }
+  }' | python3 -m json.tool
+```
 
-- `confluence_search` — CQL search still works, use it to find existing pages
+Get the API token from `~/.kiro/settings/mcp.json` → `confluence.env.CONF_TOKEN`
 
-## Required workflow (until MCP is fixed)
+## Content Format
 
-For ANY task requiring Confluence documentation:
+Body must be XHTML, not markdown:
+- `<h2>Heading</h2>`
+- `<p>Paragraph</p>`
+- `<strong>bold</strong>`
+- `<ul><li>bullet</li></ul>`
+- `<a href="url">link text</a>`
+- `<table><tbody><tr><th>Header</th></tr><tr><td>Cell</td></tr></tbody></table>`
 
-1. **Search first**: Use `confluence_search` to check if a page already exists
-2. **Save content to file**: Write full page content to `confluence_page_content.md` in the task folder:
-   ```
-   chasesommer/work/tasks/<TICKET-ID>_<description>/confluence_page_content.md
-   ```
-3. **Tell the user**: "Content saved to `confluence_page_content.md`. Please create/update the Confluence page manually."
-   - If updating existing page, include the page URL from search results
-   - If creating new page, specify: Chase's space, suggested title
+## After Creating
 
-## Do NOT
+1. The response includes `_links.webui` — build full URL: `https://letsgetchecked.atlassian.net/wiki` + that path
+2. Update the task README with the Confluence link
+3. Commit and push
 
-- Skip Confluence documentation because the MCP is broken
-- Try alternate approaches (the file workaround IS the solution)
-- Ask the user to run queries or do extra work — just save the content
+## Full Details
 
-## The file IS the deliverable
-
-`confluence_page_content.md` in the task folder is the source of truth. The user copies it to Confluence manually. This is the standard workflow until the MCP is fixed.
+See `library/setup/mcp-setup-guide.md` for complete V2 API reference including updates and deletes.
