@@ -65,7 +65,7 @@ Analyze return shipping performance for medical tests using USPS Ground Advantag
 
 ## Confluence Pages
 
-- Content file: `confluence_page_content.md` (to be created when task complete)
+- [DSRBI-3204: HPV/HPVX Return Turnaround Time Analysis](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6576996369/DSRBI-3204+HPV+HPVX+Return+Turnaround+Time+Analysis)
 
 ## Related Tickets
 
