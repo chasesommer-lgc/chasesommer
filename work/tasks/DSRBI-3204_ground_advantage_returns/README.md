@@ -4,7 +4,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Task |
-| Status | Done |
+| Status | In Progress |
 | Priority | High (P2) |
 | Created | 2026-09-02 |
 | Reporter | Choleshwar Kommi |
@@ -27,17 +27,45 @@ Analyze return shipping performance for medical tests using USPS Ground Advantag
 
 ## Key Findings / Learnings
 
-1. **Data delivered**: v1 data shared via Google Sheets on 2026-09-14.
+### Original Delivery (September 2026)
+- v1 data shared via Google Sheets on 2026-09-14
 
-2. **Related to DSRBI-3202**: Similar request from Michael Rummel — both address USPS Ground Advantage performance.
+### December 2026 Refresh (HPV/HPVX Only)
 
-## Related SQL Files
+**Request:** Choleshwar asked for a refresh of HPV and HPVX kits specifically.
 
-None tracked in repo — data delivered via Google Sheets.
+**Data Gap Discovered:**
+
+| Kit | TAT Available | Zone Available | Why |
+|-----|---------------|----------------|-----|
+| HPVT | ✅ | ✅ | Tracking prefix `9202090265` is in USPS billing feed |
+| HPVT2 | ✅ | ✅ | Same prefix |
+| HPVX | ✅ | ❌ | Tracking prefix `9221990351` NOT in USPS billing feed |
+
+**Root Cause:**
+- USPS billing data (with zone info) only exists in iLayer (`source_type_id = 64`)
+- The billing feed only contains tracking numbers with prefix `9202090265` (~1.38M records)
+- HPVX uses a different Mailer ID (MID) with prefix `9221990351` — not in the feed
+- Core has shipment data (pickup/delivery times) for all kits, but no zone info
+
+**Options:**
+1. Deliver HPVT + HPVT2 with zone breakdown; HPVX with TAT only (no zone)
+2. Deliver all three kits with TAT only (no zone breakdown)
+
+**Status:** Waiting on Choleshwar to confirm if zone breakdown is required.
+
+**Potential Follow-up:** The `9221990351` MID not being in USPS billing may be a data integration gap worth flagging to Data Engineering.
+
+## SQL Files
+
+| File | Purpose |
+|------|---------|
+| `DSRBI-3204_hpv_refresh.sql` | HPV kits with zone data (iLayer + Core join) |
+| `DSRBI-3204_hpv_core_only.sql` | All HPV kits, TAT only, no zone (Core only) |
 
 ## Confluence Pages
 
-None.
+- Content file: `confluence_page_content.md` (to be created when task complete)
 
 ## Related Tickets
 

@@ -24,11 +24,17 @@ Rules for how agents should work with Chase.
 
 ### Push Rules
 
-**chasesommer repo (this repo)**: Auto-push enabled
+**chasesommer repo (this repo)**: Auto-push enabled — **commit and push autonomously** after substantive work. Don't ask, just do it.
 ```bash
 cd /Users/chase.sommer/chasesommer
 git add -A && git commit -m "chore: update KB - <desc>" && git push origin main
 ```
+
+**When to commit chasesommer:**
+- After creating/updating task folder files (README, SQL, docs)
+- After updating agent-rules or library files
+- After any substantive investigation work
+- Don't wait for "session end" — commit as you go
 
 **All other repos**: Never push unless explicitly asked. Commits are local only by default.
 
@@ -61,8 +67,11 @@ The account ID comes from API responses (assignee, reporter, author fields). Thi
 **Common account IDs:**
 | Name | Account ID |
 |------|------------|
-| George Ciobanu | `712020:ef4efe28-d302-4af1-8ab5-ec0adb655310` |
 | Chase Sommer | `712020:eda9ad08-503f-424c-a6a6-5d0a2d56bb32` |
+| Choleshwar Kommi | `712020:7d456660-9280-4061-b074-a66a6a58969c` |
+| George Ciobanu | `712020:ef4efe28-d302-4af1-8ab5-ec0adb655310` |
+| Jonita Olivia Fernandes | `5fb7c6ef78f0180076fa548c` |
+| Protim Ganguly | `5fad536dc8247300708295dd` |
 
 **Example:**
 ```
@@ -111,6 +120,21 @@ When creating something "for a stakeholder":
 - Use plain English, avoid jargon
 - Column names in Title Case with spaces
 - Include: one-liner summary, column legend, key notes (row count, filters, exclusions)
+
+### Stop Before Delivering If There's a Problem
+
+**Never auto-create a deliverable (CSV, Jira comment, Confluence page) when the data has issues.**
+
+If validation reveals:
+- Missing data for a requested dimension (e.g., "HPVX has 0 rows")
+- Unexpected nulls or gaps
+- Results that don't match the request
+
+**STOP and ask the user:**
+1. Report what's wrong
+2. Ask how to proceed (investigate further? deliver partial data with caveats? escalate?)
+
+Don't proceed to export/post assuming it's fine. A data gap is a finding, not a deliverable.
 
 ## Session Start
 
