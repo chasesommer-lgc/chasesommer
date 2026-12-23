@@ -4,7 +4,7 @@
 | Field | Value |
 |-------|-------|
 | Type | Task |
-| Status | In Progress |
+| Status | Complete |
 | Priority | High (P2) |
 | Created | 2026-09-02 |
 | Reporter | Choleshwar Kommi |
@@ -12,60 +12,114 @@
 
 ## Summary
 
-Analyze return shipping performance for medical tests using USPS Ground Advantage return service. Evaluate average return turnaround time against standard USPS benchmarks.
+Return turnaround time analysis for HPV kits with USPS Ground Advantage shipping (last 365 days).
 
-**Data Requirements:**
-- Timeframe: Last 365 days (rolling)
-- Return Shipping Method: USPS Ground Advantage
-- Direction: Return (Customer to Lab/Facility)
-- All test types using this service
-- All shipping zones
+- **HPVT & HPVT2:** Zone data available from USPS billing feed
+- **HPVX:** State data available (zone not in USPS billing feed)
 
-**Metrics:**
-- Average Return Turnaround Time (days): First carrier scan → delivery at facility, by zone
-- Total Volume: Count of returns per zone and test type
+---
 
-## Key Findings / Learnings
+## Results by Test Kit
 
-### Original Delivery (September 2026)
-- v1 data shared via Google Sheets on 2026-09-14
+| Test Kit | Avg TAT (Days) | Median TAT | Min | Max | Volume |
+|----------|----------------|------------|-----|-----|--------|
+| All Kits | 3.0 | 2.7 | 0.1 | 27.1 | 8,853 |
+| HPVT | 4.6 | 4.1 | 0.3 | 15.2 | 143 |
+| HPVT2 | 2.5 | 2.1 | 0.1 | 24.8 | 7,732 |
+| HPVX | 6.5 | 6.1 | 0.4 | 27.1 | 978 |
 
-### December 2026 Refresh (HPV/HPVX Only)
+---
 
-**Request:** Choleshwar asked for a refresh of HPV and HPVX kits specifically.
+## HPVT by Zone
 
-**Data Gap Discovered:**
+| Zone | Avg TAT (Days) | Median TAT | Volume |
+|------|----------------|------------|--------|
+| All Zones | 4.4 | 4.2 | 111 |
+| 01 | 2.0 | 1.9 | 7 |
+| 02 | 1.8 | 1.6 | 3 |
+| 03 | 2.0 | 2.3 | 5 |
+| 04 | 3.5 | 3.2 | 3 |
+| 05 | 5.1 | 4.1 | 15 |
+| 06 | 4.2 | 4.2 | 15 |
+| 07 | 5.3 | 5.3 | 25 |
+| 08 | 4.8 | 4.3 | 38 |
 
-| Kit | TAT Available | Zone Available | Why |
-|-----|---------------|----------------|-----|
-| HPVT | ✅ | ✅ | Tracking prefix `9202090265` is in USPS billing feed |
-| HPVT2 | ✅ | ✅ | Same prefix |
-| HPVX | ✅ | ❌ | Tracking prefix `9221990351` NOT in USPS billing feed |
+---
 
-**Root Cause:**
-- USPS billing data (with zone info) only exists in iLayer (`source_type_id = 64`)
-- The billing feed only contains tracking numbers with prefix `9202090265` (~1.38M records)
-- HPVX uses a different Mailer ID (MID) with prefix `9221990351` — not in the feed
-- Core has shipment data (pickup/delivery times) for all kits, but no zone info
+## HPVT2 by Zone
 
-**Options:**
-1. Deliver HPVT + HPVT2 with zone breakdown; HPVX with TAT only (no zone)
-2. Deliver all three kits with TAT only (no zone breakdown)
+| Zone | Avg TAT (Days) | Median TAT | Volume |
+|------|----------------|------------|--------|
+| All Zones | 2.4 | 2.2 | 4,738 |
+| 01 | 1.7 | 1.8 | 1,865 |
+| 02 | 2.0 | 2.2 | 10 |
+| 03 | 3.3 | 3.2 | 589 |
+| 04 | 2.8 | 2.3 | 2,262 |
+| 05 | 5.6 | 5.6 | 4 |
+| 07 | 6.2 | 5.1 | 3 |
+| 08 | 4.3 | 4.0 | 4 |
 
-**Status:** Waiting on Choleshwar to confirm if zone breakdown is required.
+---
 
-**Potential Follow-up:** The `9221990351` MID not being in USPS billing may be a data integration gap worth flagging to Data Engineering.
+## HPVX by State
+
+**Note:** HPVX tracking numbers (prefix 9221990351) are not in the USPS billing feed, so zone data is unavailable. State data comes from customer address.
+
+| State | Avg TAT (Days) | Median TAT | Volume |
+|-------|----------------|------------|--------|
+| All States | 6.5 | 6.1 | 978 |
+| Alaska | 13.6 | 15.4 | 14 |
+| Washington | 5.5 | 5.2 | 555 |
+| New York | 7.7 | 6.3 | 393 |
+| New Jersey | 7.1 | 7.3 | 3 |
+| Texas | 6.5 | 7.1 | 3 |
+| Connecticut | 1.8 | 1.8 | 2 |
+| Other states | varies | varies | 8 |
+
+**Hawaii:** 0 shipments in last 365 days
+
+---
+
+## Key Finding
+
+**Alaska HPVX has significantly longer TAT** (13.6 days avg vs 6.5 overall) — worth investigating if this is expected for the distance or if there are process issues.
+
+---
+
+## Data Gap: HPVX Zone Data
+
+HPVX uses Mailer ID prefix `9221990351` which is not in the iLayer USPS billing feed. This may be:
+- A client-funded shipping account
+- A newer contract not yet integrated
+- A configuration gap worth flagging to Data Engineering
+
+**Workaround:** Used customer state from Core registration data instead of zone.
+
+---
 
 ## SQL Files
 
 | File | Purpose |
 |------|---------|
-| `DSRBI-3204_hpv_refresh.sql` | HPV kits with zone data (iLayer + Core join) |
-| `DSRBI-3204_hpv_core_only.sql` | All HPV kits, TAT only, no zone (Core only) |
+| `DSRBI-3204_hpv_refresh.sql` | HPVT/HPVT2 with zone data (iLayer + Core) |
+| `DSRBI-3204_hpv_core_only.sql` | All kits with TAT only, no zone (Core only) |
+
+---
+
+## Deliverables
+
+CSVs exported to `~/Downloads/`:
+1. `DSRBI-3204_1_summary_by_kit.csv`
+2. `DSRBI-3204_2_HPVT_by_zone.csv`
+3. `DSRBI-3204_3_HPVT2_by_zone.csv`
+4. `DSRBI-3204_4_HPVX_by_state.csv`
+5. `DSRBI-3204_5_all_zone_kits_combined.csv`
+
+---
 
 ## Confluence Pages
 
-- [DSRBI-3204: HPV/HPVX Return Turnaround Time Analysis](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6576996369/DSRBI-3204+HPV+HPVX+Return+Turnaround+Time+Analysis)
+- [DSRBI-3204: HPV/HPVX Return Turnaround Time Analysis](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6576996369)
 
 ## Related Tickets
 
