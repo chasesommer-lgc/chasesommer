@@ -8,6 +8,7 @@ Master index of all Jira tasks documented in this repository.
 
 | Key | Type | Status | Created | Summary | Folder | Cross-References |
 |-----|------|--------|---------|---------|--------|------------------|
+| [DSRBI-3290/3291/3308](https://letsgetchecked.atlassian.net/browse/DSRBI-3290) | Task | PR Created | 2026-12-28 | Fuze Health Rebrand - Imaging & Tooltips | [DSRBI-3290-3291-3308_fuze_rebrand_client_portal/](./DSRBI-3290-3291-3308_fuze_rebrand_client_portal/) | PR: [#125](https://github.com/LetsGetChecked/ds-util-looker-external/pull/125), Epic: DSRBI-3275 |
 | [OM-22633](https://letsgetchecked.atlassian.net/browse/OM-22633) | Incident | Resolved | 2026-12-17 | Looker Onsite Appointments Missing for Optum | [OM-22633_looker_appointments_missing/](./OM-22633_looker_appointments_missing/) | Root cause: PDT timing - patient records created after 9am refresh, ticket filed at 2:28pm before 7pm refresh |
 | [DSRBI-3317](https://letsgetchecked.atlassian.net/browse/DSRBI-3317) | Task | In Progress | 2026-12-16 | Test Kit ID Data Request - Monrovia Lab | [DSRBI-3317_test_kit_id_monrovia/](./DSRBI-3317_test_kit_id_monrovia/) | SQL: `DSRBI-3317_test_kit_id_monrovia.sql` |
 | [CIA-6660](https://letsgetchecked.atlassian.net/browse/CIA-6660) | Spike | In Progress | 2026-12-18 | MV to Data Mart Migration Spike (mcbpp→cbpp) | [CIA-6660/](./CIA-6660/) | Parent: CIA-6604, Related: CIA-6614 |
@@ -86,6 +87,7 @@ The following tasks are referenced or were trivial but do not have dedicated fol
 - [DE-9512_diagnostic_results_duplicates/](./DE-9512_diagnostic_results_duplicates/) — Duplicate Cleanup Request (4 root causes identified)
 
 ### Looker Dashboards
+- [DSRBI-3290-3291-3308_fuze_rebrand_client_portal/](./DSRBI-3290-3291-3308_fuze_rebrand_client_portal/) — Fuze Rebrand: Imaging dashboards + tooltips (PR #125)
 - [OM-22633_looker_appointments_missing/](./OM-22633_looker_appointments_missing/) — Onsite Appointments Missing (PDT refresh issue)
 - [DSRBI-3310_table_replacement_investigation/](./DSRBI-3310_table_replacement_investigation/) — Table Replacement Investigation
 - [DSRBI-3286_fuze_results_summary_rebrand/](./DSRBI-3286_fuze_results_summary_rebrand/) — Results Summary Rebrand (Fuze)
