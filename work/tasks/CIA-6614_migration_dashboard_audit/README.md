@@ -70,7 +70,8 @@ All investigation artifacts for this ticket:
 | [CIA-6614_migration_audit.sql](./CIA-6614_migration_audit.sql) | Main SQL investigation file with queries and documentation |
 | [CIA-6614_schema_audit.md](./CIA-6614_schema_audit.md) | Detailed schema comparison between mcbpp and cbpp |
 | [CIA-6614_looker_audit.md](./CIA-6614_looker_audit.md) | Complete Looker codebase dependency analysis |
+| [BUGS.md](./BUGS.md) | Bug documentation for DE (3 blockers documented) |
 
 ## Confluence Pages
 
-None yet — pending decision on when to publish.
+- [CIA-6614: Migration Audit - commercial_bp_payer_program](https://letsgetchecked.atlassian.net/wiki/spaces/~712020eda9ad08503f424ca6a65d0a2d56bb32/pages/6579322912) (Page ID: 6579322912)
