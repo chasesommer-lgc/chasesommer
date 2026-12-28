@@ -180,13 +180,15 @@ git pull origin main
 3. **Document findings** in README.md with actual query results
 
 4. **Create Confluence page** in Chase's space with findings
-   - **Confluence MCP is currently broken** (V1 API deprecated) — page create/read/update tools fail
-   - **Workaround (REQUIRED):**
-     1. Use `confluence_search` to find existing page (this still works)
-     2. Save full page content to `confluence_page_content.md` in task folder
-     3. Tell user to create/update manually with the page link
-   - The repo copy (`confluence_page_content.md`) is the source of truth
-   - **Do NOT skip this step** just because the MCP is broken — the content file IS the deliverable
+   - **FIRST: Activate "Confluence CTA Standards" skill** — this loads required CTA templates
+   - **Confluence MCP is currently broken** (V1 API deprecated) — use curl with V2 API instead
+   - **Required elements:**
+     - Top CTA info box (per CTA standards)
+     - Executive summary with key metrics table
+     - Detailed findings matching the analysis structure
+     - Code blocks for SQL/patterns
+     - Bottom CTA panel (per CTA standards)
+   - Save full page content to `confluence_page_content.md` in task folder (source of truth)
 
 5. **Post to Jira** with summary and links to GitHub/Confluence
 
@@ -226,17 +228,25 @@ Always save Confluence page content as `confluence_page_content.md` in the task 
    confluence_update_page → add "## 🆕 [Topic] (Date)" section
    ```
 
-3. **If no page exists → CREATE ONE** using Personal Documentation template
+3. **If no page exists → CREATE ONE**:
+   - **FIRST:** Activate "Confluence CTA Standards" skill via `disclose_context`
+   - Use Personal Documentation template structure
+   - Include top CTA info box and bottom CTA panel (per CTA standards)
+   - Include executive summary, detailed findings, and links
 
 4. **Always do this automatically** — don't wait for user to ask
 
 ### Confluence Update Checklist:
+- [ ] **Activate "Confluence CTA Standards" skill** before writing any page content
 - [ ] Search for existing page by ticket ID
 - [ ] Get current page content
 - [ ] Add new section with date header (e.g., "## 🆕 Query V2 Audit (December 17, 2026)")
 - [ ] Include: summary, findings, fix/solution, links to files
+- [ ] Include top CTA info box (Questions? DM Chase / Create ticket)
+- [ ] Include bottom CTA panel (Found this useful? Have corrections?)
 - [ ] Update version comment explaining what was added
 - [ ] Update `work/confluence/README.md` if page metadata changed
+- [ ] Save copy to `confluence_page_content.md` in task folder
 
 ### Skip Confluence For:
 - Routine queries with no novel findings
