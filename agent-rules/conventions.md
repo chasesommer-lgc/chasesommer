@@ -114,6 +114,22 @@ Standard locations:
 - SQL file: `ds-ilayer-queries/dbeaver/<TICKET-ID>_<description>.sql`
 - Output CSV: `~/Downloads/<TICKET-ID>_<description>.csv`
 
+### File Writing for CSVs
+
+**Use `fs_write` tool, NOT bash commands** when creating CSV files for the user.
+
+Bash commands like `cat > file.csv << 'EOF'` run in a sandbox and don't reach the user's actual filesystem. The `fs_write` tool writes directly to the real filesystem.
+
+```
+# ❌ WRONG - doesn't reach user's Downloads
+cat > ~/Downloads/file.csv << 'EOF'
+data,here
+EOF
+
+# ✅ CORRECT - use fs_write tool
+fs_write path="/Users/chase.sommer/Downloads/file.csv" text="data,here"
+```
+
 ## Stakeholder Deliverables
 
 When creating something "for a stakeholder":
